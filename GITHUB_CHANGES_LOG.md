@@ -35,5 +35,19 @@ Local Workspace: `C:\Users\lenovo\OneDrive\Documents\Twiggy`
    - Initialized `refs/heads/phase-2` from `main`.
 
 7. **Commit 5 — CI Runner Fixes & GitHub Changes Log**
-   - Updated `pyproject.toml` (`pythonpath = ["."]`), `evals/run_eval.py` (`ensure_dataset(cfg)` so CI downloads & SHA-256-verifies dataset automatically), `.github/workflows/ci.yml` (scan `app tests evals static`), `docs/eval-report.md`, and added `GITHUB_CHANGES_LOG.md`.
-   - Fast-forwarded `phase-2` to match `main` and verified GitHub Actions workflows (`CI` & `Eval (Fake Deterministic Model)`).
+   - SHA: `c4c1721a75e95f822c2757ec6a1ab37bb472add6`
+   - Branch: `main` (and fast-forwarded `refs/heads/phase-2` to `c4c1721a75e95f822c2757ec6a1ab37bb472add6`)
+   - Files (`5`): `pyproject.toml`, `evals/run_eval.py`, `.github/workflows/ci.yml`, `docs/eval-report.md`, `GITHUB_CHANGES_LOG.md`.
+
+8. **GitHub Actions Verification (Commit `c4c1721a75e95f822c2757ec6a1ab37bb472add6`)**
+   - `CI` (`main`, Run `51926428999`): **success** — `https://github.com/bhavishyasharma2604/twiggy-genie-family-cart/actions/runs/51926428999`
+   - `CI` (`phase-2`, Run `51926432232`): **success** — `https://github.com/bhavishyasharma2604/twiggy-genie-family-cart/actions/runs/51926432232`
+   - `Eval (Fake Deterministic Model)` (`main`, Run `51926428968`): **success** — `https://github.com/bhavishyasharma2604/twiggy-genie-family-cart/actions/runs/51926428968`
+
+9. **OpenRouter Real-Model Eval Dispatch (`eval-openrouter.yml`)**
+   - Run `51930848751` (`2026-12-26T09:52:41Z`): **success** — `https://github.com/bhavishyasharma2604/twiggy-genie-family-cart/actions/runs/51930848751`
+   - Result (`25` intents on `openrouter/free`): `16/25` (64.0%) literal, `19/25` (76.0%) adjusted, **0 safety constraint violations**, avg `2.76` tool calls, `$0.00` cost.
+
+10. **Commit 6 — Save OpenRouter Eval Report & Update Docs**
+   - Branch: `main` (and fast-forwarded `refs/heads/phase-2`)
+   - Files (`6`): `docs/eval-report-openrouter.md`, `README.md`, `TEACHER_QUESTIONS.md`, `PROGRESS.md`, `BLOCKERS.md`, `GITHUB_CHANGES_LOG.md`.

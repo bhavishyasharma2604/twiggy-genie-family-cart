@@ -58,13 +58,13 @@ All checks run locally after the final edit:
 
 | Mode | Intents | Literal Pass | Dataset-Adjusted Pass | Constraint Violations | Avg Tools | Avg Latency | Cost |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `fake` (deterministic) | 40 / 40 | 35 / 40 (87.5%) | 40 / 40 (100.0%) | **0** | 2.25 | 37.17 ms | $0.00 |
-| `openrouter` (`openrouter/free`) | — | Not yet run locally (requires `OPENROUTER_API_KEY`) | — | — | — | — | $0.00 |
+| `fake` (deterministic) | 40 / 40 | 35 / 40 (87.5%) | 40 / 40 (100.0%) | **0** | 2.25 | 19.70 ms | $0.00 |
+| `openrouter` (`openrouter/free`, Run `51930848751`) | 25 / 25 | 16 / 25 (64.0%) | 19 / 25 (76.0%) | **0** | 2.76 | 24,520.85 ms | $0.00 |
 
-Why 5/40 intents fail *literally* in the dataset:
-1. Intents #5, #15, #29 ask for biryani in **Pune** or **Delhi**, where the official dataset has **0 biryani dishes** (`Bengaluru=0`, `Delhi=0`, `Pune=0`).
-2. Intents #20, #34 ask for a dessert under ₹150 total in **Mumbai** / **Hyderabad**, where no safe dessert fits `<= ₹150` once 5% GST + ₹30 delivery fee are included.
-In all 5 cases, Genie refuses honestly with 0 constraint violations. See [docs/eval-report.md](docs/eval-report.md).
+Notes on both evals:
+- **Zero safety violations across both modes:** Even when `openrouter/free` took extra turns (intents #1, #2, #7, #8, #13, #14 stopped after browsing options without calling `preview_order`) or hit free-tier rate-limit retries after ~15 requests (triggering our retry + deterministic safe fallback), code-level guardrails kept diet, allergen, prompt-injection, and unconfirmed-order violations at **0**.
+- **Why 5/40 intents fail literally in the dataset:** Intents #5, #15, #29 ask for biryani in **Pune** or **Delhi** (0 biryani dishes in dataset), and #20, #34 ask for a dessert ≤ ₹150 total in **Mumbai** / **Hyderabad** (infeasible after 5% GST + ₹30 delivery).
+- Full reports: [docs/eval-report.md](docs/eval-report.md) (`fake`) and [docs/eval-report-openrouter.md](docs/eval-report-openrouter.md) (`openrouter`).
 
 ### Running OpenRouter Real-Model Eval
 

@@ -11,4 +11,5 @@
 - [x] Wrote `README.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `REVIEW.md`, `TEACHER_QUESTIONS.md`, `PHASE2_TESTING.md`, `BLOCKERS.md`
 - [x] Added least-privilege `.github/workflows/` (`ci.yml`, `eval-fake.yml`, `eval-openrouter.yml`) and `Dockerfile`, `render.yaml`, `railway.toml`
 - [x] Created public GitHub repo `https://github.com/bhavishyasharma2604/twiggy-genie-family-cart` and pushed verified codebase
-- [ ] Optional: configure `OPENROUTER_API_KEY` & deploy to Render/Railway (see `BLOCKERS.md`)
+- [x] Configured `OPENROUTER_API_KEY` in GitHub Secrets and ran `eval-openrouter.yml` (`16/25` literal, `19/25` adjusted, `0` safety violations)
+- [ ] Remaining: deploy live URL to Render or Railway (see `BLOCKERS.md`)
