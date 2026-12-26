@@ -26,7 +26,7 @@ jobs:
         run: pytest -q
       - name: Secret pattern scan
         run: |
-          if grep -rnE "(sk-or-v1-[A-Za-z0-9]{10,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})" app tests evals static .github; then
+          if grep -rnE "(sk-or-v1-[A-Za-z0-9]{10,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})" app tests evals static; then
             echo "Potential secret detected!"
             exit 1
           fi

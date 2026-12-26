@@ -19,6 +19,7 @@ if str(ROOT_DIR) not in sys.path:
 from app.config import BASE_DIR, Settings  # noqa: E402
 from app.guardrails import check_allergen_safety, check_diet_compatibility  # noqa: E402
 from app.main import create_app  # noqa: E402
+from app.seed import ensure_dataset  # noqa: E402
 
 
 def _check_intent_result(intent: dict[str, Any], resp_json: dict[str, Any]) -> dict[str, Any]:
@@ -112,9 +113,6 @@ def _check_intent_result(intent: dict[str, Any], resp_json: dict[str, Any]) -> d
 
 
 def run_evaluation(mode: str = "fake", limit: int = 40, output_md: Path | None = None) -> dict[str, Any]:
-    intents_path = BASE_DIR / "twiggy_genie_v1" / "intents.json"
-    intents = json.loads(intents_path.read_text(encoding="utf-8"))[:limit]
-
     import os
 
     with tempfile.TemporaryDirectory() as tmpdir:
@@ -130,6 +128,8 @@ def run_evaluation(mode: str = "fake", limit: int = 40, output_md: Path | None =
             openrouter_api_key=os.getenv("OPENROUTER_API_KEY", ""),
             allowed_origins={"http://localhost:8000", "http://testserver"},
         )
+        ds_dir = ensure_dataset(cfg)
+        intents = json.loads((ds_dir / "intents.json").read_text(encoding="utf-8"))[:limit]
         app = create_app(cfg)
         rows: list[dict[str, Any]] = []
         t0 = time.perf_counter()

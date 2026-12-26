@@ -9,3 +9,6 @@ ignore = ["B008", "E501"]
 [tool.mypy]
 python_version = "3.12"
 ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
