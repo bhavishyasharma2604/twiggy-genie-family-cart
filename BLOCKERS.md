@@ -1,3 +1,5 @@
-# Remaining Optional Actions
+# Blockers & Notes
 
-1. **Live Hosting Deployment (Render / Railway):** `Dockerfile`, `render.yaml`, and `railway.toml` are ready; connect `https://github.com/bhavishyasharma2604/twiggy-genie-family-cart` on Render or Railway, set `ALLOWED_ORIGINS` to your deployed `https://...` URL, and keep it live through **31 Jan 2027**.
+- **None blocking submission.**
+- Live Render URL (`https://twiggy-genie-gkfv.onrender.com`) is up and verified (`/`, `/health`, `/api/eval/token`, `/mcp`, `/api/auth/login`, `/api/chat`, `/api/family/tables`).
+- Note: Render currently reports `llm_provider: openrouter`, and `/api/chat` falls back cleanly to the deterministic safe-cart solver when `OPENROUTER_API_KEY` is unset in Render env vars. Add `OPENROUTER_API_KEY` in Render Environment if you want live OpenRouter model calls in production (optional; deterministic solver works reliably at \$0 cost).

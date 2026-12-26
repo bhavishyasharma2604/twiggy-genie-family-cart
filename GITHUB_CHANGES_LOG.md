@@ -49,5 +49,12 @@ Local Workspace: `C:\Users\lenovo\OneDrive\Documents\Twiggy`
    - Result (`25` intents on `openrouter/free`): `16/25` (64.0%) literal, `19/25` (76.0%) adjusted, **0 safety constraint violations**, avg `2.76` tool calls, `$0.00` cost.
 
 10. **Commit 6 — Save OpenRouter Eval Report & Update Docs**
-   - Branch: `main` (and fast-forwarded `refs/heads/phase-2`)
+   - SHA: `b904cc0c5e26e7264a1be15c263a019ccadfcf6d`
+   - Branch: `main` (and fast-forwarded `refs/heads/phase-2` to `b904cc0c5e26e7264a1be15c263a019ccadfcf6d`)
    - Files (`6`): `docs/eval-report-openrouter.md`, `README.md`, `TEACHER_QUESTIONS.md`, `PROGRESS.md`, `BLOCKERS.md`, `GITHUB_CHANGES_LOG.md`.
+   - `CI` (`main`, Run `51934094104`): **success** — `https://github.com/bhavishyasharma2604/twiggy-genie-family-cart/actions/runs/51934094104`
+   - `CI` (`phase-2`, Run `51934094704`): **success** — `https://github.com/bhavishyasharma2604/twiggy-genie-family-cart/actions/runs/51934094704`
+   - `Eval (Fake Deterministic Model)` (`main`, Run `51934094177`): **success** — `https://github.com/bhavishyasharma2604/twiggy-genie-family-cart/actions/runs/51934094177`
+
+11. **Commit 7 — Document Verified Live Render URL (`https://twiggy-genie-gkfv.onrender.com`)**
+   - Updated `render.yaml`, `README.md`, `PROGRESS.md`, `BLOCKERS.md`, and `GITHUB_CHANGES_LOG.md` with the verified live Render URL.

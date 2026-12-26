@@ -12,4 +12,4 @@
 - [x] Added least-privilege `.github/workflows/` (`ci.yml`, `eval-fake.yml`, `eval-openrouter.yml`) and `Dockerfile`, `render.yaml`, `railway.toml`
 - [x] Created public GitHub repo `https://github.com/bhavishyasharma2604/twiggy-genie-family-cart` and pushed verified codebase
 - [x] Configured `OPENROUTER_API_KEY` in GitHub Secrets and ran `eval-openrouter.yml` (`16/25` literal, `19/25` adjusted, `0` safety violations)
-- [ ] Remaining: deploy live URL to Render or Railway (see `BLOCKERS.md`)
+- [x] Deployed live to Render (`https://twiggy-genie-gkfv.onrender.com`) and verified `/`, `/health`, `/api/eval/token`, `/mcp`, chat, and Family Cart

@@ -2,6 +2,9 @@
 
 **India AI Open Round 2 (AI Engineer - Build)** — An authenticated food-ordering Commerce API, remote Streamable HTTP MCP server (`/mcp`), streaming AI agent (**Genie**), and **Genie Family Cart** household ordering platform built with Python (`FastAPI`, `Pydantic`, official `mcp` Python SDK, `SQLite` WAL, `pytest`) and pure HTML/CSS/JS.
 
+- **Live Deployed App:** `https://twiggy-genie-gkfv.onrender.com`
+- **Public GitHub Repo:** `https://github.com/bhavishyasharma2604/twiggy-genie-family-cart`
+
 ## Features & Status
 
 | Requirement | Status | Implementation |
