@@ -57,4 +57,9 @@ Local Workspace: `C:\Users\lenovo\OneDrive\Documents\Twiggy`
    - `Eval (Fake Deterministic Model)` (`main`, Run `51934094177`): **success** — `https://github.com/bhavishyasharma2604/twiggy-genie-family-cart/actions/runs/51934094177`
 
 11. **Commit 7 — Document Verified Live Render URL (`https://twiggy-genie-gkfv.onrender.com`)**
+   - SHA: `cbec3ca41b43084ce559945e44c4dd4d7b476a94`
+   - Branch: `main` (and fast-forwarded `refs/heads/phase-2` to `cbec3ca41b43084ce559945e44c4dd4d7b476a94`)
    - Updated `render.yaml`, `README.md`, `PROGRESS.md`, `BLOCKERS.md`, and `GITHUB_CHANGES_LOG.md` with the verified live Render URL.
+
+12. **Commit 8 — Visually Styled `README.md` & CSS-Styled `static/banner.svg`**
+   - Added CSS-styled SVG hero banner `static/banner.svg` and upgraded `README.md` with centered hero badges, two-column HTML feature cards, collapsible `<details>` sections, and Mermaid diagram.

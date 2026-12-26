@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240" role="img" aria-label="Twiggy Genie &amp; Genie Family Cart">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1017" />
+      <stop offset="55%" stop-color="#151e29" />
+      <stop offset="100%" stop-color="#1d2735" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff6b2b" />
+      <stop offset="100%" stop-color="#ff934f" />
+    </linearGradient>
+    <style>
+      .title { font: 800 38px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #f4f7fb; }
+      .sub { font: 500 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #a6b4c4; }
+      .pill-text { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #e6edf5; }
+      .pill-accent { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #ffffff; }
+      .logo-txt { font: 900 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #ffffff; }
+    </style>
+  </defs>
+  <rect width="960" height="240" rx="18" fill="url(#bg)" stroke="#2a3747" stroke-width="2" />
+  <circle cx="880" cy="40" r="90" fill="#ff6b2b" opacity="0.08" />
+  <circle cx="820" cy="210" r="70" fill="#22c55e" opacity="0.08" />
+
+  <rect x="44" y="46" width="64" height="64" rx="16" fill="url(#accent)" />
+  <text x="76" y="88" text-anchor="middle" class="logo-txt">TG</text>
+
+  <text x="128" y="76" class="title">Twiggy Genie + Family Cart</text>
+  <text x="128" y="104" class="sub">Authenticated MCP Commerce API · Code-Level Guardrails · Streaming SSE Agent</text>
+
+  <rect x="44" y="142" width="176" height="32" rx="16" fill="url(#accent)" />
+  <text x="132" y="162" text-anchor="middle" class="pill-accent">India AI Open · Round 2</text>
+
+  <rect x="232" y="142" width="184" height="32" rx="16" fill="#1e2a38" stroke="#33465c" />
+  <text x="324" y="162" text-anchor="middle" class="pill-text">Streamable HTTP /mcp</text>
+
+  <rect x="428" y="142" width="190" height="32" rx="16" fill="#1e2a38" stroke="#33465c" />
+  <text x="523" y="162" text-anchor="middle" class="pill-text">120 Restaurants · 3k Dishes</text>
+
+  <rect x="630" y="142" width="150" height="32" rx="16" fill="#143322" stroke="#22c55e" />
+  <text x="705" y="162" text-anchor="middle" class="pill-text">0 Safety Violations</text>
+
+  <rect x="792" y="142" width="124" height="32" rx="16" fill="#1e2a38" stroke="#33465c" />
+  <text x="854" y="162" text-anchor="middle" class="pill-text">14/14 Tests</text>
+
+  <text x="44" y="208" class="sub">FastAPI · Pydantic · Official mcp Python SDK · SQLite WAL · Pure HTML/CSS/JS</text>
+</svg>
