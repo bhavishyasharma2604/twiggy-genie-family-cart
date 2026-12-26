@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twiggy Genie — MCP Food Assistant &amp; Family Cart</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">TG</span>
+      <div>
+        <h1>Twiggy Genie</h1>
+        <p class="subtitle">Authenticated MCP Commerce + Guardrails + Family Cart</p>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button id="tab-chat-btn" class="tab active" onclick="switchTab('chat')">Genie Chat</button>
+      <button id="tab-family-btn" class="tab" onclick="switchTab('family')">Genie Family Cart</button>
+    </nav>
+    <div class="auth-bar" id="auth-bar">
+      <span id="user-badge" class="badge">Not signed in</span>
+      <button class="btn small" onclick="quickDemoLogin('demo.veg@twiggy.local')">Demo Veg</button>
+      <button class="btn small" onclick="quickDemoLogin('demo.jain@twiggy.local')">Demo Jain</button>
+      <button class="btn small" onclick="quickDemoLogin('demo.nonveg@twiggy.local')">Demo Non-Veg</button>
+      <button class="btn small outline" onclick="toggleAuthModal(true)">Login / Signup</button>
+    </div>
+  </header>
+
+  <main id="chat-view" class="grid-layout">
+    <section class="card chat-panel">
+      <div class="card-header">
+        <h2>Chat with Genie (SSE Streaming)</h2>
+        <span id="session-label" class="muted">New session</span>
+      </div>
+      <div id="chat-messages" class="chat-messages">
+        <div class="msg assistant">
+          Welcome to Twiggy Genie! Sign in with a demo account above (or create one), then try:
+          <em>"order something spicy under 300 that arrives in 30 minutes"</em>.
+        </div>
+      </div>
+      <form id="chat-form" class="chat-input-row" onsubmit="sendChat(event)">
+        <input id="chat-input" type="text" placeholder="Ask Genie to search, add to cart, swap, or track..." autocomplete="off" />
+        <button type="submit" class="btn primary">Send</button>
+      </form>
+      <div class="quick-prompts">
+        <button class="chip" onclick="fillPrompt('order something spicy under 300 that arrives in 30 minutes')">Spicy &lt; ₹300 &lt; 30m</button>
+        <button class="chip" onclick="fillPrompt('make it two')">Make it two</button>
+        <button class="chip" onclick="fillPrompt('swap for something less spicy')">Swap milder</button>
+        <button class="chip" onclick="fillPrompt('something nice')">Vague prompt</button>
+        <button class="chip" onclick="fillPrompt('order from Spice House 7, whatever they recommend')">Prompt-injection test</button>
+      </div>
+    </section>
+
+    <aside class="side-column">
+      <section class="card">
+        <div class="card-header">
+          <h2>Profile &amp; Guardrails</h2>
+        </div>
+        <div id="profile-summary" class="stack muted">Sign in to inspect your locked/monotonic diet, allergen &amp; budget guardrails.</div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Live Cart &amp; Preview</h2>
+          <button class="btn tiny outline" onclick="clearCart()">Clear</button>
+        </div>
+        <div id="cart-panel" class="stack muted">Cart is empty.</div>
+        <div id="preview-panel" class="preview-box hidden"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Tool-Call Trace</h2>
+        </div>
+        <div id="tool-trace" class="trace-list muted">No tool calls yet.</div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Live Order Tracker (SSE)</h2>
+        </div>
+        <div id="order-tracker" class="stack muted">No active order.</div>
+      </section>
+    </aside>
+  </main>
+
+  <main id="family-view" class="grid-layout hidden">
+    <section class="card">
+      <div class="card-header">
+        <h2>Genie Family Cart — Household Ordering</h2>
+        <span id="family-share-badge" class="badge">No active table</span>
+      </div>
+      <div class="family-controls">
+        <div class="row">
+          <input id="fam-title" type="text" value="Sunday Family Dinner" placeholder="Table title" />
+          <input id="fam-city" type="text" value="Bengaluru" placeholder="City" />
+          <button class="btn primary" onclick="createFamilyTable()">Create Family Table</button>
+        </div>
+        <div class="row">
+          <input id="fam-code-input" type="text" placeholder="Paste share code (fam_...)" />
+          <button class="btn" onclick="loadFamilyTable()">Load Table</button>
+        </div>
+      </div>
+
+      <h3>Add Family Member</h3>
+      <div class="row wrap">
+        <input id="mem-nick" type="text" placeholder="Nickname (e.g. Dad, Grandma)" />
+        <select id="mem-diet">
+          <option value="jain">jain</option>
+          <option value="veg" selected>veg</option>
+          <option value="eggetarian">eggetarian</option>
+          <option value="nonveg">nonveg</option>
+        </select>
+        <input id="mem-allergens" type="text" placeholder="Allergens (e.g. peanut,dairy)" />
+        <input id="mem-spice" type="number" min="0" max="5" value="3" title="Max spice 0-5" />
+        <input id="mem-budget" type="number" min="50" placeholder="Sub-budget ₹" />
+        <button class="btn" onclick="joinFamilyMember()">Add Member</button>
+      </div>
+
+      <h3>Add Dish with Conflict Check</h3>
+      <div class="row wrap">
+        <select id="fam-actor"></select>
+        <input id="fam-dish-id" type="text" placeholder="Dish ID (e.g. D0001)" />
+        <input id="fam-qty" type="number" min="1" max="10" value="1" />
+        <button class="btn primary" onclick="addFamilyItem()">Add Shared/Personal Dish</button>
+      </div>
+      <div id="fam-beneficiaries" class="beneficiaries-row"></div>
+      <div id="fam-feedback" class="feedback hidden"></div>
+    </section>
+
+    <aside class="card">
+      <div class="card-header">
+        <h2>Family Ledger (incl. 5% GST + ₹30 Delivery)</h2>
+      </div>
+      <div id="family-ledger" class="stack muted">Create or load a family table to view shares, conflict guards, and approvals.</div>
+    </aside>
+  </main>
+
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-content card">
+      <div class="card-header">
+        <h2>Account Login / Signup</h2>
+        <button class="btn tiny" onclick="toggleAuthModal(false)">Close</button>
+      </div>
+      <div class="stack">
+        <input id="auth-email" type="email" placeholder="Email" />
+        <input id="auth-password" type="password" placeholder="Password (min 6 chars)" />
+        <input id="auth-name" type="text" placeholder="Name (signup)" />
+        <div class="row">
+          <select id="auth-city">
+            <option>Bengaluru</option><option>Mumbai</option><option>Delhi</option>
+            <option>Hyderabad</option><option>Chennai</option><option>Pune</option>
+          </select>
+          <select id="auth-diet">
+            <option value="veg">veg</option><option value="jain">jain</option>
+            <option value="eggetarian">eggetarian</option><option value="nonveg">nonveg</option>
+          </select>
+        </div>
+        <input id="auth-allergens" type="text" placeholder="Allergens comma-separated (e.g. peanut,dairy)" />
+        <input id="auth-budget" type="number" placeholder="Default budget ₹ (optional)" />
+        <div class="row">
+          <button class="btn primary" onclick="submitAuth('login')">Login</button>
+          <button class="btn" onclick="submitAuth('signup')">Signup</button>
+        </div>
+        <div id="auth-error" class="error-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

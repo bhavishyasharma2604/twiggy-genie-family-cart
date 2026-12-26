@@ -1,0 +1,27 @@
+name: Eval (Fake Deterministic Model)
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eval-fake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+      - name: Run 40-intent fake-model eval
+        run: python evals/run_eval.py --mode fake --limit 40 --output docs/eval-report.md
+      - name: Upload eval report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report-fake
+          path: docs/eval-report.md
