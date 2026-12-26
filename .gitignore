@@ -1,0 +1,28 @@
+# Environment & secrets
+.env
+.env.local
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Databases & logs
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+logs/*
+!logs/.gitkeep
+evals/results/*
+!evals/results/.gitkeep
+
+# Raw/extracted datasets & archives
+*.zip
+twiggy_genie_v1/
+data/raw/
